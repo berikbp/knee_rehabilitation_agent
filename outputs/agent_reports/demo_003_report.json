@@ -1,0 +1,63 @@
+{
+  "session_id": "demo_003",
+  "patient_id": "P016",
+  "exercise": "squat",
+  "model_prediction": {
+    "class": "correct_squat",
+    "confidence": 0.43,
+    "model_version": "extratrees-v1-stage5e"
+  },
+  "derived_metrics": {
+    "signal_quality": 1.0,
+    "bilateral_asymmetry_overall": 0.28,
+    "movement_intensity": 1.0155
+  },
+  "clinical_interpretation": {
+    "statement": "The squat session exhibited significant weight transfer to the healthy leg, indicating a deviation from proper execution.",
+    "basis": [
+      "KNEE-PAD ML classification",
+      "EMG activation / bilateral asymmetry metrics",
+      "IMU-derived movement metrics",
+      "protocol and patient-baseline comparison",
+      "curated rehabilitation knowledge base"
+    ]
+  },
+  "detected_issues": [
+    {
+      "issue": "weight_transfer_to_healthy_leg",
+      "evidence_source": "EMG asymmetry metric"
+    }
+  ],
+  "trend": "Current session shows increased asymmetry compared to previous session (0.28 vs 0.29), indicating a persistent issue with weight distribution.",
+  "recommendation": "Maintain even foot pressure during the squat and use mirror feedback to enhance awareness of weight distribution.",
+  "safety_decision": {
+    "status": "REPEAT_MEASUREMENT",
+    "failed_checks": [
+      "model_confidence",
+      "protocol_conflict"
+    ],
+    "note": "output is preliminary and requires follow-up"
+  },
+  "patient_feedback": "During your squat session, it seems that you are shifting more weight to your healthy leg. This is something we need to work on to ensure balanced strength and recovery. Focusing on even weight distribution will help you improve your squat technique and overall rehabilitation progress.",
+  "clinician_summary": "The squat session for patient P016 revealed a significant deviation with a detected weight transfer to the healthy leg, supported by EMG metrics showing an overall mean asymmetry of 0.28. The model prediction classifies the squat as 'correct_squat' with a confidence of 0.43, indicating uncertainty in execution quality. Asymmetry metrics for the gastrocnemius (mean 0.445, max 0.611) and hamstrings (mean 0.288, max 0.323) suggest persistent issues with weight distribution. Clinician review is recommended due to the significant deviation from the rehabilitation protocol and the need for oversight in managing these asymmetries.",
+  "evidence_claims": [
+    "Symmetrical weight distribution is the primary quality criterion for post-TKA squatting; compensatory loading of the healthy leg slows recovery.",
+    "Squat depth is progressed from mini-squats of 40-60 degrees of knee flexion toward 90 degrees as tolerated. Deep flexion beyond 90 degrees remains supervised until week 12 in most protocols because of implant-bone stress considerations during healing.",
+    "Incomplete terminal knee extension is a common post-TKA deviation and responds to targeted quadriceps re-education.",
+    "Failure to achieve full active knee extension after total knee arthroplasty is one of the most frequent persistent deficits. An extensor lag of more than 10 degrees in the early weeks is associated with poorer functional outcomes, altered gait mechanics and increased fall risk."
+  ],
+  "tools_used": [
+    "calculate_bilateral_asymmetry",
+    "calculate_emg_metrics",
+    "calculate_imu_metrics",
+    "extract_session_features",
+    "get_patient_history",
+    "get_prediction_explanation",
+    "get_rehabilitation_protocol",
+    "get_signal_quality",
+    "load_trial_data",
+    "run_knee_pad_model",
+    "search_rehab_evidence",
+    "validate_sensor_data"
+  ]
+}

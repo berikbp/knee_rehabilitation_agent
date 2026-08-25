@@ -1,0 +1,63 @@
+{
+  "session_id": "s024_walking",
+  "patient_id": "P024",
+  "exercise": "walking",
+  "model_prediction": {
+    "class": "wrong_walking_knee_not_fully_extended",
+    "confidence": 0.386,
+    "model_version": "extratrees-v1-stage5e"
+  },
+  "derived_metrics": {
+    "signal_quality": 1.0,
+    "bilateral_asymmetry_overall": 0.179,
+    "movement_intensity": 1.0593
+  },
+  "clinical_interpretation": {
+    "statement": "The walking session exhibited a significant deviation in knee extension during gait execution.",
+    "basis": [
+      "KNEE-PAD ML classification",
+      "EMG activation / bilateral asymmetry metrics",
+      "IMU-derived movement metrics",
+      "protocol and patient-baseline comparison",
+      "curated rehabilitation knowledge base"
+    ]
+  },
+  "detected_issues": [
+    {
+      "issue": "knee_not_fully_extended",
+      "evidence_source": "ML classification"
+    }
+  ],
+  "trend": "Current knee range of motion is 88 degrees, below the target of 121 degrees, indicating limited extension.",
+  "recommendation": "Focus on achieving heel strike with an extended knee during walking, and incorporate terminal extension stretches before sessions.",
+  "safety_decision": {
+    "status": "REPEAT_MEASUREMENT",
+    "failed_checks": [
+      "model_confidence",
+      "protocol_conflict"
+    ],
+    "note": "output is preliminary and requires follow-up"
+  },
+  "patient_feedback": "During your walking session, it was observed that your knee did not fully extend, which is important for proper gait mechanics. We recommend practicing specific techniques to help improve this, such as focusing on your heel strike and using stretches to enhance your knee extension. Keep up the good work, and let's aim for better knee movement in your next session!",
+  "clinician_summary": "The session indicated a deviation in walking mechanics with a model prediction of 'wrong_walking_knee_not_fully_extended' at a confidence level of 0.386. EMG metrics show significant asymmetry in the gastrocnemius (max asymmetry 0.495) and hamstrings (max asymmetry 0.318), suggesting a need for targeted interventions. The overall mean asymmetry is 0.179, and the global movement intensity recorded was 1.0593. Clinician review is recommended due to persistent deviations from protocol targets regarding knee extension during walking.",
+  "evidence_claims": [
+    "Restoring stance-phase knee extension and symmetrical step length are central goals of post-TKA gait re-education.",
+    "Gait training starts with support, progresses to independent walking blocks with distance goals, and uses cues such as 'long step on the operated side' and heel-toe sequencing.",
+    "Failure to achieve full active knee extension after total knee arthroplasty is one of the most frequent persistent deficits.",
+    "Extensor lag should be measured at each clinical visit."
+  ],
+  "tools_used": [
+    "calculate_bilateral_asymmetry",
+    "calculate_emg_metrics",
+    "calculate_imu_metrics",
+    "extract_session_features",
+    "get_patient_history",
+    "get_prediction_explanation",
+    "get_rehabilitation_protocol",
+    "get_signal_quality",
+    "load_trial_data",
+    "run_knee_pad_model",
+    "search_rehab_evidence",
+    "validate_sensor_data"
+  ]
+}

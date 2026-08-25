@@ -1,0 +1,861 @@
+{
+  "P018": {
+    "patient_id": "P018",
+    "knee_pad_subject": 18,
+    "age": 61,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 6,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis",
+    "prescribed_protocol": [
+      "walking",
+      "leg_extension"
+    ],
+    "constraints": [
+      "gait training with support only"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 80,
+        "target": 110
+      },
+      "previous_sessions": []
+    },
+    "notes": "early recovery stage, sensor placement checks recommended before each session"
+  },
+  "P009": {
+    "patient_id": "P009",
+    "knee_pad_subject": 9,
+    "age": 63,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 10,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis leading to TKA",
+    "prescribed_protocol": [
+      "leg_extension",
+      "squat",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 100 degrees until week 12"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 95,
+        "target": 120
+      },
+      "previous_sessions": [
+        {
+          "session_id": "demo_001_prev",
+          "exercise": "leg_extension",
+          "assessment": "incomplete terminal extension, improving",
+          "asymmetry_index": 0.31
+        },
+        {
+          "session_id": "demo_001_prev2",
+          "exercise": "leg_extension",
+          "assessment": "incomplete terminal extension",
+          "asymmetry_index": 0.38
+        }
+      ]
+    },
+    "notes": "quadriceps inhibition typical at this recovery stage"
+  },
+  "P016": {
+    "patient_id": "P016",
+    "knee_pad_subject": 16,
+    "age": 58,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 14,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis, meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "walking",
+      "leg_extension"
+    ],
+    "constraints": [
+      "no deep squats beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 105,
+        "target": 125
+      },
+      "previous_sessions": [
+        {
+          "session_id": "demo_002_prev",
+          "exercise": "squat",
+          "assessment": "weight shift to healthy leg under fatigue",
+          "asymmetry_index": 0.29
+        }
+      ]
+    },
+    "notes": "good adherence, reports mild discomfort at end range"
+  },
+  "P028": {
+    "patient_id": "P028",
+    "knee_pad_subject": 28,
+    "age": 67,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 8,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with valgus deformity",
+    "prescribed_protocol": [
+      "walking",
+      "leg_extension"
+    ],
+    "constraints": [
+      "gait training with support only",
+      "avoid unsupported single-leg stance"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 85,
+        "target": 115
+      },
+      "previous_sessions": [
+        {
+          "session_id": "demo_003_prev",
+          "exercise": "walking",
+          "assessment": "insufficient knee extension in stance phase",
+          "asymmetry_index": 0.34
+        }
+      ]
+    },
+    "notes": "early-stage gait re-education, needs close monitoring"
+  },
+  "P001": {
+    "patient_id": "P001",
+    "knee_pad_subject": 1,
+    "data_split": "train subject",
+    "age": 65,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 9,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 105,
+        "target": 118
+      },
+      "previous_sessions": []
+    },
+    "notes": "motivated, progresses quickly"
+  },
+  "P002": {
+    "patient_id": "P002",
+    "knee_pad_subject": 2,
+    "data_split": "train subject",
+    "age": 67,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 7,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 99,
+        "target": 115
+      },
+      "previous_sessions": []
+    },
+    "notes": "needs verbal cueing for tempo control"
+  },
+  "P003": {
+    "patient_id": "P003",
+    "knee_pad_subject": 3,
+    "data_split": "train subject",
+    "age": 55,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 7,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 86,
+        "target": 117
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P004": {
+    "patient_id": "P004",
+    "knee_pad_subject": 4,
+    "data_split": "train subject",
+    "age": 48,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 11,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 80,
+        "target": 124
+      },
+      "previous_sessions": []
+    },
+    "notes": "good adherence to home program"
+  },
+  "P005": {
+    "patient_id": "P005",
+    "knee_pad_subject": 5,
+    "data_split": "train subject",
+    "age": 51,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 12,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 99,
+        "target": 118
+      },
+      "previous_sessions": []
+    },
+    "notes": "reports mild discomfort at end range"
+  },
+  "P006": {
+    "patient_id": "P006",
+    "knee_pad_subject": 6,
+    "data_split": "train subject",
+    "age": 68,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 10,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 80,
+        "target": 125
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P007": {
+    "patient_id": "P007",
+    "knee_pad_subject": 7,
+    "data_split": "train subject",
+    "age": 50,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 7,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 99,
+        "target": 115
+      },
+      "previous_sessions": []
+    },
+    "notes": "reports mild discomfort at end range"
+  },
+  "P008": {
+    "patient_id": "P008",
+    "knee_pad_subject": 8,
+    "data_split": "train subject",
+    "age": 47,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 12,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 101,
+        "target": 115
+      },
+      "previous_sessions": []
+    },
+    "notes": "good adherence to home program"
+  },
+  "P010": {
+    "patient_id": "P010",
+    "knee_pad_subject": 10,
+    "data_split": "held-out test subject",
+    "age": 69,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 9,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 101,
+        "target": 117
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P011": {
+    "patient_id": "P011",
+    "knee_pad_subject": 11,
+    "data_split": "train subject",
+    "age": 46,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 9,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 87,
+        "target": 123
+      },
+      "previous_sessions": []
+    },
+    "notes": "good adherence to home program"
+  },
+  "P012": {
+    "patient_id": "P012",
+    "knee_pad_subject": 12,
+    "data_split": "train subject",
+    "age": 67,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 12,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 84,
+        "target": 116
+      },
+      "previous_sessions": []
+    },
+    "notes": "needs verbal cueing for tempo control"
+  },
+  "P013": {
+    "patient_id": "P013",
+    "knee_pad_subject": 13,
+    "data_split": "train subject",
+    "age": 63,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 14,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 105,
+        "target": 120
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P014": {
+    "patient_id": "P014",
+    "knee_pad_subject": 14,
+    "data_split": "train subject",
+    "age": 48,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 16,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 103,
+        "target": 115
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P015": {
+    "patient_id": "P015",
+    "knee_pad_subject": 15,
+    "data_split": "train subject",
+    "age": 51,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 10,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 103,
+        "target": 118
+      },
+      "previous_sessions": []
+    },
+    "notes": "good adherence to home program"
+  },
+  "P017": {
+    "patient_id": "P017",
+    "knee_pad_subject": 17,
+    "data_split": "train subject",
+    "age": 66,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 15,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 90,
+        "target": 125
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P019": {
+    "patient_id": "P019",
+    "knee_pad_subject": 19,
+    "data_split": "train subject",
+    "age": 46,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 8,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 84,
+        "target": 125
+      },
+      "previous_sessions": []
+    },
+    "notes": "quadriceps inhibition typical at this stage"
+  },
+  "P020": {
+    "patient_id": "P020",
+    "knee_pad_subject": 20,
+    "data_split": "train subject",
+    "age": 45,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 8,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 87,
+        "target": 123
+      },
+      "previous_sessions": []
+    },
+    "notes": "quadriceps inhibition typical at this stage"
+  },
+  "P021": {
+    "patient_id": "P021",
+    "knee_pad_subject": 21,
+    "data_split": "train subject",
+    "age": 54,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 8,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 85,
+        "target": 123
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P022": {
+    "patient_id": "P022",
+    "knee_pad_subject": 22,
+    "data_split": "train subject",
+    "age": 70,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 12,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 91,
+        "target": 119
+      },
+      "previous_sessions": []
+    },
+    "notes": "quadriceps inhibition typical at this stage"
+  },
+  "P023": {
+    "patient_id": "P023",
+    "knee_pad_subject": 23,
+    "data_split": "train subject",
+    "age": 60,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 10,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 99,
+        "target": 115
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P024": {
+    "patient_id": "P024",
+    "knee_pad_subject": 24,
+    "data_split": "held-out test subject",
+    "age": 61,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 7,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 88,
+        "target": 121
+      },
+      "previous_sessions": []
+    },
+    "notes": "mild swelling after intense sessions"
+  },
+  "P025": {
+    "patient_id": "P025",
+    "knee_pad_subject": 25,
+    "data_split": "train subject",
+    "age": 47,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 6,
+    "affected_side": "left",
+    "pathology_history": "osteoarthritis, cruciate ligament injury history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 101,
+        "target": 123
+      },
+      "previous_sessions": []
+    },
+    "notes": "reports mild discomfort at end range"
+  },
+  "P026": {
+    "patient_id": "P026",
+    "knee_pad_subject": 26,
+    "data_split": "train subject",
+    "age": 45,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 10,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 101,
+        "target": 120
+      },
+      "previous_sessions": []
+    },
+    "notes": "needs verbal cueing for tempo control"
+  },
+  "P027": {
+    "patient_id": "P027",
+    "knee_pad_subject": 27,
+    "data_split": "train subject",
+    "age": 56,
+    "sex": "M",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 8,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 81,
+        "target": 121
+      },
+      "previous_sessions": []
+    },
+    "notes": "needs verbal cueing for tempo control"
+  },
+  "P029": {
+    "patient_id": "P029",
+    "knee_pad_subject": 29,
+    "data_split": "train subject",
+    "age": 60,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, right knee",
+    "weeks_since_surgery": 12,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 93,
+        "target": 123
+      },
+      "previous_sessions": []
+    },
+    "notes": "reports mild discomfort at end range"
+  },
+  "P030": {
+    "patient_id": "P030",
+    "knee_pad_subject": 30,
+    "data_split": "train subject",
+    "age": 69,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 16,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 90,
+        "target": 121
+      },
+      "previous_sessions": []
+    },
+    "notes": "motivated, progresses quickly"
+  },
+  "P031": {
+    "patient_id": "P031",
+    "knee_pad_subject": 31,
+    "data_split": "train subject",
+    "age": 54,
+    "sex": "F",
+    "surgery": "total knee arthroplasty, left knee",
+    "weeks_since_surgery": 16,
+    "affected_side": "right",
+    "pathology_history": "osteoarthritis with meniscus repair history",
+    "prescribed_protocol": [
+      "squat",
+      "leg_extension",
+      "walking"
+    ],
+    "constraints": [
+      "avoid loaded flexion beyond 90 degrees without supervision"
+    ],
+    "baseline": {
+      "rom_degrees": {
+        "current": 85,
+        "target": 118
+      },
+      "previous_sessions": []
+    },
+    "notes": "reports mild discomfort at end range"
+  }
+}

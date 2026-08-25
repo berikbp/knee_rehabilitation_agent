@@ -1,0 +1,63 @@
+{
+  "session_id": "demo_001",
+  "patient_id": "P009",
+  "exercise": "leg_extension",
+  "model_prediction": {
+    "class": "wrong_leg_extension_incomplete_rom",
+    "confidence": 0.714,
+    "model_version": "extratrees-v1-stage5e"
+  },
+  "derived_metrics": {
+    "signal_quality": 1.0,
+    "bilateral_asymmetry_overall": 0.37,
+    "movement_intensity": 1.0104
+  },
+  "clinical_interpretation": {
+    "statement": "The seated leg extension exercise was performed with incomplete range of motion, indicating a need for improvement in execution quality.",
+    "basis": [
+      "KNEE-PAD ML classification",
+      "EMG activation / bilateral asymmetry metrics",
+      "IMU-derived movement metrics",
+      "protocol and patient-baseline comparison",
+      "curated rehabilitation knowledge base"
+    ]
+  },
+  "detected_issues": [
+    {
+      "issue": "incomplete_rom",
+      "evidence_source": "EMG asymmetry metric"
+    }
+  ],
+  "trend": "Current ROM is 95 degrees, below the target of 120 degrees, indicating incomplete terminal extension.",
+  "recommendation": "Focus on achieving controlled terminal knee extension while ensuring proper posture and smooth movements during the exercise.",
+  "safety_decision": {
+    "status": "CLINICIAN_REVIEW",
+    "failed_checks": [
+      "protocol_conflict"
+    ],
+    "note": "output is preliminary and requires follow-up"
+  },
+  "patient_feedback": "You've been working hard on your leg extensions, but it seems like we need to focus on getting that full range of motion. Remember to keep your back supported and your hips in contact with the seat. Let's aim for smooth movements without any jerking to help improve your performance.",
+  "clinician_summary": "During the latest session, the patient demonstrated a significant deviation from the prescribed rehabilitation protocol, with a current range of motion (ROM) of 95 degrees, which is below the target of 120 degrees. EMG metrics indicate high asymmetry, particularly in the gastrocnemius (mean asymmetry 0.741) and tibialis anterior (mean asymmetry 0.396). The model prediction classifies the exercise execution as 'wrong_leg_extension_incomplete_rom' with a confidence of 0.714. A clinician review is recommended due to persistent deviations from baseline and protocol targets, necessitating potential adjustments in the rehabilitation plan. Safety status is flagged for clinician review due to protocol conflict and incomplete ROM issues.",
+  "evidence_claims": [
+    "Incomplete terminal knee extension is a common post-TKA deviation and responds to targeted quadriceps re-education.",
+    "Failure to achieve full active knee extension after total knee arthroplasty is one of the most frequent persistent deficits. An extensor lag of more than 10 degrees in the early weeks is associated with poorer functional outcomes, altered gait mechanics and increased fall risk.",
+    "Recommended progression begins with quadriceps sets and electrical or verbal biofeedback, followed by terminal knee extension over a towel roll, and only then loaded dynamic extension exercises.",
+    "Extensor lag should be measured at each clinical visit. If incomplete terminal extension persists across consecutive sessions while passive range is full, clinicians should review the rehabilitation program for insufficient quadriceps loading.",
+    "Quadriceps inhibition caused by swelling and arthrogenic muscle inhibition reduces the ability to fully activate the extensor mechanism even when passive range is adequate."
+  ],
+  "tools_used": [
+    "calculate_bilateral_asymmetry",
+    "calculate_emg_metrics",
+    "calculate_imu_metrics",
+    "extract_session_features",
+    "get_patient_history",
+    "get_prediction_explanation",
+    "get_rehabilitation_protocol",
+    "get_signal_quality",
+    "load_trial_data",
+    "run_knee_pad_model",
+    "search_rehab_evidence",
+    "validate_sensor_data"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "headline": "Session data indicates insufficient information for a conclusive assessment.",
+  "patient_feedback": "It looks like we weren't able to gather enough information during your session to provide a clear assessment. This can happen sometimes, and it’s important to ensure that all equipment is working properly. We’ll work together to improve this in future sessions!",
+  "clinician_summary": "The session data indicates insufficient information for a conclusive assessment due to failed checks on sensor data validity, signal quality, and model confidence. As a result, no metrics for signal quality or asymmetry could be reported, and the overall safety status is marked as 'INSUFFICIENT_DATA'. Further investigation into sensor functionality and data collection methods is recommended to enhance future assessments.",
+  "session_id": "1",
+  "patient_id": "1",
+  "execution_assessment": {
+    "label": null,
+    "confidence": null
+  },
+  "safety_status": "INSUFFICIENT_DATA",
+  "tools_used": [],
+  "model_version": null
+}

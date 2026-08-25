@@ -1,0 +1,55 @@
+{
+  "method": "confidence-stratified accuracy on subject-held-out predictions (subjects 9,10,16,18,24,28)",
+  "n_sessions": 424,
+  "overall_accuracy": 0.7,
+  "note": "engineering calibration, not clinical validation",
+  "selected_threshold": 0.5,
+  "rationale": "accuracy within accepted set rises from 0.700 to 0.782 while retaining ~48 percent of sessions; rejects the low-confidence mass below 0.5 where accuracy drops toward chance-level for this model",
+  "table": [
+    {
+      "threshold": 0.3,
+      "share_kept": 0.998,
+      "accuracy_within_kept": 0.7
+    },
+    {
+      "threshold": 0.35,
+      "share_kept": 0.981,
+      "accuracy_within_kept": 0.704
+    },
+    {
+      "threshold": 0.4,
+      "share_kept": 0.896,
+      "accuracy_within_kept": 0.732
+    },
+    {
+      "threshold": 0.45,
+      "share_kept": 0.731,
+      "accuracy_within_kept": 0.765
+    },
+    {
+      "threshold": 0.5,
+      "share_kept": 0.476,
+      "accuracy_within_kept": 0.782
+    },
+    {
+      "threshold": 0.55,
+      "share_kept": 0.307,
+      "accuracy_within_kept": 0.8
+    },
+    {
+      "threshold": 0.6,
+      "share_kept": 0.17,
+      "accuracy_within_kept": 0.875
+    },
+    {
+      "threshold": 0.65,
+      "share_kept": 0.092,
+      "accuracy_within_kept": 0.923
+    },
+    {
+      "threshold": 0.7,
+      "share_kept": 0.057,
+      "accuracy_within_kept": 0.917
+    }
+  ]
+}

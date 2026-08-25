@@ -1,0 +1,110 @@
+{
+  "squat": {
+    "exercise": "squat",
+    "targets": {
+      "depth_degrees": "60-90 knee flexion unless supervised",
+      "tempo": "3 s down, 1 s hold, 3 s up",
+      "weight_distribution": "even between both legs, no shift to healthy side"
+    },
+    "correct_execution_criteria": [
+      "knees track over toes",
+      "heels stay grounded",
+      "symmetrical loading of both legs",
+      "trunk upright within pain-free range"
+    ],
+    "common_deviations": [
+      {
+        "name": "weight_transfer_to_healthy_leg",
+        "description": "compensatory loading of the non-operated leg",
+        "risk": "delayed symmetrical strength recovery"
+      },
+      {
+        "name": "injured_leg_forward",
+        "description": "placing the operated leg forward to unload it",
+        "risk": "persistent quadriceps avoidance"
+      }
+    ],
+    "correction_drills": [
+      "mirror feedback squat with even foot pressure",
+      "box squat to controlled depth targeting 70 degrees",
+      "slow tempo eccentrics 3 s down"
+    ],
+    "red_flags": [
+      "sharp pain inside the joint",
+      "swelling increase after session",
+      "inability to rise without pushing off arms"
+    ]
+  },
+  "leg_extension": {
+    "exercise": "leg_extension",
+    "targets": {
+      "rom_degrees": "full available range, emphasis on final 30 degrees extension",
+      "tempo": "2 s lift, 1 s hold at end range, 3 s lower",
+      "sets": "3 x 10 within prescribed range"
+    },
+    "correct_execution_criteria": [
+      "controlled terminal knee extension",
+      "back remains supported on chair",
+      "hips stay in contact with seat",
+      "smooth movement without jerking"
+    ],
+    "common_deviations": [
+      {
+        "name": "incomplete_rom",
+        "description": "failure to reach full available extension, especially terminal phase",
+        "risk": "persistent extensor lag and quadriceps weakness"
+      },
+      {
+        "name": "leg_lifted_from_chair_hip",
+        "description": "lifting the thigh off the seat using hip flexors",
+        "risk": "substitution reduces quadriceps training effect"
+      }
+    ],
+    "correction_drills": [
+      "terminal knee extension over towel roll",
+      "quad sets with biofeedback before dynamic work",
+      "reduced-range extensions focusing on last 30 degrees"
+    ],
+    "red_flags": [
+      "pain above 6/10 during extension",
+      "clicking with sharp pain",
+      "rapid swelling"
+    ]
+  },
+  "walking": {
+    "exercise": "walking",
+    "targets": {
+      "cadence": "comfortable, symmetrical steps",
+      "stance_phase": "full knee extension at heel strike and mid-stance",
+      "distance": "progressively increasing per protocol week"
+    },
+    "correct_execution_criteria": [
+      "heel strike with extended knee",
+      "symmetrical step length",
+      "no circumduction or hip hiking",
+      "balanced weight transfer over the operated leg"
+    ],
+    "common_deviations": [
+      {
+        "name": "knee_not_fully_extended",
+        "description": "insufficient knee extension during stance phase",
+        "risk": "flexion contracture development"
+      },
+      {
+        "name": "hip_abduction_compensation",
+        "description": "hip abduction/hiking to clear the leg instead of knee control",
+        "risk": "abnormal gait pattern becomes habitual"
+      }
+    ],
+    "correction_drills": [
+      "heel-toe pattern practice with verbal cueing",
+      "mirror gait training focusing on step symmetry",
+      "terminal extension stretch before walking blocks"
+    ],
+    "red_flags": [
+      "giving-way sensation",
+      "pain causing limp escalation",
+      "loss of balance requiring support"
+    ]
+  }
+}

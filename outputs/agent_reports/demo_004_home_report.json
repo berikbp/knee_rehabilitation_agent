@@ -1,0 +1,51 @@
+{
+  "session_id": "demo_004_home",
+  "patient_id": "P018",
+  "exercise": null,
+  "model_prediction": {
+    "class": null,
+    "confidence": null,
+    "model_version": null
+  },
+  "derived_metrics": {
+    "signal_quality": 0.0,
+    "bilateral_asymmetry_overall": null,
+    "movement_intensity": null
+  },
+  "clinical_interpretation": {
+    "statement": "The session data is insufficient to assess walking execution quality due to sensor issues.",
+    "basis": []
+  },
+  "detected_issues": [
+    {
+      "issue": "Insufficient data for analysis",
+      "evidence_source": "sensor data valid"
+    }
+  ],
+  "trend": "no baseline available",
+  "recommendation": "Ensure proper device synchronization and check sensor connections before the next session.",
+  "safety_decision": {
+    "status": "INSUFFICIENT_DATA",
+    "failed_checks": [
+      "sensor_data_valid",
+      "signal_quality",
+      "model_confidence"
+    ],
+    "note": "output is preliminary and requires follow-up"
+  },
+  "patient_feedback": "Unfortunately, we were unable to gather enough data from your walking session to provide feedback. This may be due to a device issue. Please check that your device is properly synced and connected for future sessions.",
+  "clinician_summary": "The session recorded for patient P018 has been flagged with insufficient data due to a sensor data validity issue (signal quality: 0.0). No EMG or IMU metrics were available for analysis, and no exercise classification or confidence could be derived from the model. Safety checks failed due to these data issues.",
+  "evidence_claims": [],
+  "tools_used": [
+    "calculate_bilateral_asymmetry",
+    "calculate_emg_metrics",
+    "calculate_imu_metrics",
+    "extract_session_features",
+    "get_patient_history",
+    "get_prediction_explanation",
+    "get_signal_quality",
+    "load_trial_data",
+    "run_knee_pad_model",
+    "validate_sensor_data"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "session_id": "demo_002",
+  "patient_id": "P028",
+  "exercise": "walking",
+  "model_prediction": {
+    "class": "correct_walking",
+    "confidence": 0.74,
+    "model_version": "extratrees-v1-stage5e"
+  },
+  "derived_metrics": {
+    "signal_quality": 1.0,
+    "bilateral_asymmetry_overall": 0.333,
+    "movement_intensity": 1.0706
+  },
+  "clinical_interpretation": {
+    "statement": "The walking session showed deviations in knee extension and significant asymmetry in muscle activation.",
+    "basis": [
+      "KNEE-PAD ML classification",
+      "EMG activation / bilateral asymmetry metrics",
+      "IMU-derived movement metrics",
+      "protocol and patient-baseline comparison",
+      "curated rehabilitation knowledge base"
+    ]
+  },
+  "detected_issues": [
+    {
+      "issue": "knee_not_fully_extended",
+      "evidence_source": "EMG asymmetry metric"
+    }
+  ],
+  "trend": "Current asymmetry index is 0.333, showing slight improvement from the previous session's index of 0.34, but still indicates significant asymmetry, particularly in the gastrocnemius muscle.",
+  "recommendation": "Focus on achieving full knee extension during the stance phase and practice heel-toe pattern with verbal cueing to enhance step symmetry.",
+  "safety_decision": {
+    "status": "CLINICIAN_REVIEW",
+    "failed_checks": [
+      "protocol_conflict"
+    ],
+    "note": "output is preliminary and requires follow-up"
+  },
+  "patient_feedback": "Great job on your walking session today! While there are some areas we need to work on, like ensuring your knee is fully extended when you step, you're showing some improvement in your muscle symmetry. Keep practicing the heel-toe walking pattern, and we'll continue to build on your progress together!",
+  "clinician_summary": "The session indicated a correct walking execution with a confidence level of 0.74. EMG metrics revealed significant asymmetry, particularly in the gastrocnemius muscle (asymmetry index 0.939). The overall mean asymmetry was 0.333, with a slight improvement from the previous session. Clinician review is recommended due to persistent deviations in knee extension and significant asymmetry in muscle activation.",
+  "evidence_claims": [
+    "Restoring stance-phase knee extension and symmetrical step length are central goals of post-TKA gait re-education.",
+    "Gait training starts with support, progresses to independent walking blocks with distance goals, and uses cues such as 'long step on the operated side' and heel-toe sequencing.",
+    "Incomplete terminal knee extension is a common post-TKA deviation and responds to targeted quadriceps re-education."
+  ],
+  "tools_used": [
+    "calculate_bilateral_asymmetry",
+    "calculate_emg_metrics",
+    "calculate_imu_metrics",
+    "extract_session_features",
+    "get_patient_history",
+    "get_prediction_explanation",
+    "get_rehabilitation_protocol",
+    "get_signal_quality",
+    "load_trial_data",
+    "run_knee_pad_model",
+    "search_rehab_evidence",
+    "validate_sensor_data"
+  ]
+}

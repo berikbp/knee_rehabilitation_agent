@@ -1,0 +1,16 @@
+{
+  "headline": "Session data is incomplete and lacks actionable insights.",
+  "patient_feedback": "Unfortunately, we were unable to gather sufficient data from your recent session. This means we don't have specific insights to share with you at this time. We encourage you to continue with your rehabilitation exercises and we will work to ensure that future sessions provide us with the necessary information to support your progress.",
+  "clinician_summary": "The session data for patient P018 is incomplete, with no metrics available for signal quality or asymmetry. There are no recorded rehabilitation assessments or evidence claims, and the safety status remains unverified. This lack of data limits our ability to evaluate the patient's condition or progress effectively.",
+  "session_id": "demo_004_corrupted",
+  "patient_id": "P018",
+  "execution_assessment": {
+    "label": null,
+    "confidence": null
+  },
+  "safety_status": "NOT_EVALUATED",
+  "tools_used": [
+    "get_patient_history"
+  ],
+  "model_version": null
+}

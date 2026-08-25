@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "knee_rehab_agent": "./agents/graph.py:build_graph"
+  },
+  "env": ".env"
+}

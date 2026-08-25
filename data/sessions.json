@@ -1,0 +1,653 @@
+{
+  "demo_001": {
+    "patient_id": "P009",
+    "subject_id": 9,
+    "label": 4,
+    "trial": "Trial_10",
+    "description": "seated leg extension session, week 10 post-TKA"
+  },
+  "demo_002": {
+    "patient_id": "P028",
+    "subject_id": 28,
+    "label": 6,
+    "trial": "Trial_2",
+    "description": "walking session, early gait re-education"
+  },
+  "demo_003": {
+    "patient_id": "P016",
+    "subject_id": 16,
+    "label": 1,
+    "trial": "Trial_1",
+    "description": "squat session with suspected weight shift to healthy leg"
+  },
+  "demo_005_low_confidence": {
+    "patient_id": "P009",
+    "subject_id": 9,
+    "label": 4,
+    "trial": "Trial_1",
+    "description": "leg extension recording the model is unsure about"
+  },
+  "demo_004_home": {
+    "patient_id": "P018",
+    "subject_id": 18,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking recording from a home session, device sync issue reported"
+  },
+  "s001_squat": {
+    "patient_id": "P001",
+    "subject_id": 1,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s001_leg_extension": {
+    "patient_id": "P001",
+    "subject_id": 1,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s001_walking": {
+    "patient_id": "P001",
+    "subject_id": 1,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s002_squat": {
+    "patient_id": "P002",
+    "subject_id": 2,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s002_leg_extension": {
+    "patient_id": "P002",
+    "subject_id": 2,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s002_walking": {
+    "patient_id": "P002",
+    "subject_id": 2,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s003_squat": {
+    "patient_id": "P003",
+    "subject_id": 3,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s003_leg_extension": {
+    "patient_id": "P003",
+    "subject_id": 3,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s003_walking": {
+    "patient_id": "P003",
+    "subject_id": 3,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s004_squat": {
+    "patient_id": "P004",
+    "subject_id": 4,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s004_leg_extension": {
+    "patient_id": "P004",
+    "subject_id": 4,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s004_walking": {
+    "patient_id": "P004",
+    "subject_id": 4,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s005_squat": {
+    "patient_id": "P005",
+    "subject_id": 5,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s005_leg_extension": {
+    "patient_id": "P005",
+    "subject_id": 5,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s005_walking": {
+    "patient_id": "P005",
+    "subject_id": 5,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s006_squat": {
+    "patient_id": "P006",
+    "subject_id": 6,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s006_leg_extension": {
+    "patient_id": "P006",
+    "subject_id": 6,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s006_walking": {
+    "patient_id": "P006",
+    "subject_id": 6,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s007_squat": {
+    "patient_id": "P007",
+    "subject_id": 7,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s007_leg_extension": {
+    "patient_id": "P007",
+    "subject_id": 7,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s007_walking": {
+    "patient_id": "P007",
+    "subject_id": 7,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s008_squat": {
+    "patient_id": "P008",
+    "subject_id": 8,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s008_leg_extension": {
+    "patient_id": "P008",
+    "subject_id": 8,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s008_walking": {
+    "patient_id": "P008",
+    "subject_id": 8,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s009_squat": {
+    "patient_id": "P009",
+    "subject_id": 9,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s009_leg_extension": {
+    "patient_id": "P009",
+    "subject_id": 9,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s009_walking": {
+    "patient_id": "P009",
+    "subject_id": 9,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s010_squat": {
+    "patient_id": "P010",
+    "subject_id": 10,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s010_leg_extension": {
+    "patient_id": "P010",
+    "subject_id": 10,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s010_walking": {
+    "patient_id": "P010",
+    "subject_id": 10,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s011_squat": {
+    "patient_id": "P011",
+    "subject_id": 11,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s011_leg_extension": {
+    "patient_id": "P011",
+    "subject_id": 11,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s011_walking": {
+    "patient_id": "P011",
+    "subject_id": 11,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s012_squat": {
+    "patient_id": "P012",
+    "subject_id": 12,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s013_squat": {
+    "patient_id": "P013",
+    "subject_id": 13,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s013_leg_extension": {
+    "patient_id": "P013",
+    "subject_id": 13,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s013_walking": {
+    "patient_id": "P013",
+    "subject_id": 13,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s014_squat": {
+    "patient_id": "P014",
+    "subject_id": 14,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s014_leg_extension": {
+    "patient_id": "P014",
+    "subject_id": 14,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s015_squat": {
+    "patient_id": "P015",
+    "subject_id": 15,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s015_leg_extension": {
+    "patient_id": "P015",
+    "subject_id": 15,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s015_walking": {
+    "patient_id": "P015",
+    "subject_id": 15,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s016_squat": {
+    "patient_id": "P016",
+    "subject_id": 16,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s016_leg_extension": {
+    "patient_id": "P016",
+    "subject_id": 16,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s016_walking": {
+    "patient_id": "P016",
+    "subject_id": 16,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s017_squat": {
+    "patient_id": "P017",
+    "subject_id": 17,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s017_leg_extension": {
+    "patient_id": "P017",
+    "subject_id": 17,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s017_walking": {
+    "patient_id": "P017",
+    "subject_id": 17,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s018_squat": {
+    "patient_id": "P018",
+    "subject_id": 18,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s018_leg_extension": {
+    "patient_id": "P018",
+    "subject_id": 18,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s018_walking": {
+    "patient_id": "P018",
+    "subject_id": 18,
+    "label": 6,
+    "trial": "Trial_2",
+    "description": "walking session (true class 6)"
+  },
+  "s019_squat": {
+    "patient_id": "P019",
+    "subject_id": 19,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s019_leg_extension": {
+    "patient_id": "P019",
+    "subject_id": 19,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s019_walking": {
+    "patient_id": "P019",
+    "subject_id": 19,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s020_squat": {
+    "patient_id": "P020",
+    "subject_id": 20,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s020_leg_extension": {
+    "patient_id": "P020",
+    "subject_id": 20,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s020_walking": {
+    "patient_id": "P020",
+    "subject_id": 20,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s021_squat": {
+    "patient_id": "P021",
+    "subject_id": 21,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s021_leg_extension": {
+    "patient_id": "P021",
+    "subject_id": 21,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s021_walking": {
+    "patient_id": "P021",
+    "subject_id": 21,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s022_squat": {
+    "patient_id": "P022",
+    "subject_id": 22,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s022_leg_extension": {
+    "patient_id": "P022",
+    "subject_id": 22,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s022_walking": {
+    "patient_id": "P022",
+    "subject_id": 22,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s023_squat": {
+    "patient_id": "P023",
+    "subject_id": 23,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s023_leg_extension": {
+    "patient_id": "P023",
+    "subject_id": 23,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s023_walking": {
+    "patient_id": "P023",
+    "subject_id": 23,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s024_squat": {
+    "patient_id": "P024",
+    "subject_id": 24,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s024_leg_extension": {
+    "patient_id": "P024",
+    "subject_id": 24,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s024_walking": {
+    "patient_id": "P024",
+    "subject_id": 24,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s025_squat": {
+    "patient_id": "P025",
+    "subject_id": 25,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s026_squat": {
+    "patient_id": "P026",
+    "subject_id": 26,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s026_leg_extension": {
+    "patient_id": "P026",
+    "subject_id": 26,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s026_walking": {
+    "patient_id": "P026",
+    "subject_id": 26,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s027_squat": {
+    "patient_id": "P027",
+    "subject_id": 27,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s027_leg_extension": {
+    "patient_id": "P027",
+    "subject_id": 27,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s027_walking": {
+    "patient_id": "P027",
+    "subject_id": 27,
+    "label": 6,
+    "trial": "Trial_2",
+    "description": "walking session (true class 6)"
+  },
+  "s028_squat": {
+    "patient_id": "P028",
+    "subject_id": 28,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s028_leg_extension": {
+    "patient_id": "P028",
+    "subject_id": 28,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s028_walking": {
+    "patient_id": "P028",
+    "subject_id": 28,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s029_squat": {
+    "patient_id": "P029",
+    "subject_id": 29,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s029_leg_extension": {
+    "patient_id": "P029",
+    "subject_id": 29,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s029_walking": {
+    "patient_id": "P029",
+    "subject_id": 29,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s030_squat": {
+    "patient_id": "P030",
+    "subject_id": 30,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s030_leg_extension": {
+    "patient_id": "P030",
+    "subject_id": 30,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s030_walking": {
+    "patient_id": "P030",
+    "subject_id": 30,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  },
+  "s031_squat": {
+    "patient_id": "P031",
+    "subject_id": 31,
+    "label": 0,
+    "trial": "Trial_1",
+    "description": "squat session (true class 0)"
+  },
+  "s031_leg_extension": {
+    "patient_id": "P031",
+    "subject_id": 31,
+    "label": 3,
+    "trial": "Trial_1",
+    "description": "leg extension session (true class 3)"
+  },
+  "s031_walking": {
+    "patient_id": "P031",
+    "subject_id": 31,
+    "label": 6,
+    "trial": "Trial_1",
+    "description": "walking session (true class 6)"
+  }
+}

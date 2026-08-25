@@ -1,0 +1,26 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	supervisor(supervisor)
+	sensor_analyst(sensor_analyst)
+	knowledge(knowledge)
+	rehab_reasoner(rehab_reasoner)
+	safety_review(safety_review)
+	report(report)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> supervisor;
+	knowledge --> rehab_reasoner;
+	rehab_reasoner --> safety_review;
+	safety_review --> report;
+	sensor_analyst -. &nbsp;continue&nbsp; .-> knowledge;
+	sensor_analyst -. &nbsp;invalid_data&nbsp; .-> safety_review;
+	supervisor -. &nbsp;reject&nbsp; .-> report;
+	supervisor -. &nbsp;analyze&nbsp; .-> sensor_analyst;
+	report --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
