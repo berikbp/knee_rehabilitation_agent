@@ -1,0 +1,5 @@
+.env
+.venv/
+dataset_summary.csv
+__pycache__/
+dataset/

@@ -1,0 +1,10 @@
+,Correct Squat,Wrong Squat - Weight Transfer,Wrong Squat - Injured Leg Forward,Correct Leg Extension,Wrong Leg Extension - Incomplete ROM,Wrong Leg Extension - Leg Lifted,Correct Walking,Wrong Walking - Knee Not Fully Extended,Wrong Walking - Hip Abduction
+Correct Squat,112,25,3,0,0,0,0,0,0
+Wrong Squat - Weight Transfer,26,17,10,0,0,0,0,0,0
+Wrong Squat - Injured Leg Forward,28,10,23,0,0,0,0,0,0
+Correct Leg Extension,0,0,0,35,1,34,0,0,0
+Wrong Leg Extension - Incomplete ROM,0,0,0,1,34,31,0,0,0
+Wrong Leg Extension - Leg Lifted,0,0,0,1,1,77,0,0,0
+Correct Walking,0,0,0,0,0,0,8,0,1
+Wrong Walking - Knee Not Fully Extended,0,0,0,0,0,0,2,0,2
+Wrong Walking - Hip Abduction,0,0,0,0,0,0,3,1,2

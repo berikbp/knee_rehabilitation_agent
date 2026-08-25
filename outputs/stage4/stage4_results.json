@@ -1,0 +1,762 @@
+{
+  "configuration": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "n_windows": 4,
+    "features": 512
+  },
+  "dataset": {
+    "discovered_trials": 2086,
+    "valid_trials": 2084,
+    "invalid_trials": 2,
+    "subjects": 31,
+    "train_trials": 1596,
+    "test_trials": 488,
+    "train_subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      29,
+      31
+    ],
+    "test_subjects": [
+      9,
+      10,
+      16,
+      18,
+      24,
+      28,
+      30
+    ]
+  },
+  "flat_model": {
+    "experiment": "FLAT 9-CLASS TEMPORAL MODEL",
+    "accuracy": 0.6639344262295082,
+    "macro_f1": 0.5805432424604434,
+    "weighted_f1": 0.6646736353612936,
+    "confusion_matrix": [
+      [
+        86,
+        29,
+        24,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        33,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        9,
+        9,
+        43,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        1,
+        24,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        11,
+        38,
+        17,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        8,
+        2,
+        69,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        2,
+        1
+      ]
+    ],
+    "classification_report": {
+      "Correct Squat": {
+        "precision": 0.7747747747747747,
+        "recall": 0.6142857142857143,
+        "f1-score": 0.6852589641434262,
+        "support": 140.0
+      },
+      "Wrong Squat - Weight Transfer": {
+        "precision": 0.4647887323943662,
+        "recall": 0.6226415094339622,
+        "f1-score": 0.532258064516129,
+        "support": 53.0
+      },
+      "Wrong Squat - Injured Leg Forward": {
+        "precision": 0.6056338028169014,
+        "recall": 0.7049180327868853,
+        "f1-score": 0.6515151515151515,
+        "support": 61.0
+      },
+      "Correct Leg Extension": {
+        "precision": 0.703125,
+        "recall": 0.6428571428571429,
+        "f1-score": 0.6716417910447762,
+        "support": 70.0
+      },
+      "Wrong Leg Extension - Incomplete ROM": {
+        "precision": 0.926829268292683,
+        "recall": 0.5757575757575758,
+        "f1-score": 0.7102803738317757,
+        "support": 66.0
+      },
+      "Wrong Leg Extension - Leg Lifted": {
+        "precision": 0.6216216216216216,
+        "recall": 0.8734177215189873,
+        "f1-score": 0.7263157894736842,
+        "support": 79.0
+      },
+      "Correct Walking": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.7619047619047619,
+        "support": 9.0
+      },
+      "Wrong Walking - Knee Not Fully Extended": {
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "f1-score": 0.2857142857142857,
+        "support": 4.0
+      },
+      "Wrong Walking - Hip Abduction": {
+        "precision": 0.25,
+        "recall": 0.16666666666666666,
+        "f1-score": 0.2,
+        "support": 6.0
+      },
+      "accuracy": 0.6639344262295082,
+      "macro avg": {
+        "precision": 0.5940859111000386,
+        "recall": 0.5932703613550916,
+        "f1-score": 0.5805432424604434,
+        "support": 488.0
+      },
+      "weighted avg": {
+        "precision": 0.6933951975531955,
+        "recall": 0.6639344262295082,
+        "f1-score": 0.6646736353612936,
+        "support": 488.0
+      }
+    }
+  },
+  "hierarchical": [
+    {
+      "experiment": "Exercise Classification",
+      "accuracy": 0.9979508196721312,
+      "macro_f1": 0.9985691425991265
+    },
+    {
+      "experiment": "Squat Error Classification",
+      "accuracy": 0.65748031496063,
+      "macro_f1": 0.6369497613189493,
+      "weighted_f1": 0.6630487040485784,
+      "confusion_matrix": [
+        [
+          93,
+          28,
+          19,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          32,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          8,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classification_report": {
+        "Correct Squat": {
+          "precision": 0.7622950819672131,
+          "recall": 0.6642857142857143,
+          "f1-score": 0.7099236641221374,
+          "support": 140.0
+        },
+        "Wrong Squat - Weight Transfer": {
+          "precision": 0.47058823529411764,
+          "recall": 0.6037735849056604,
+          "f1-score": 0.5289256198347108,
+          "support": 53.0
+        },
+        "Wrong Squat - Injured Leg Forward": {
+          "precision": 0.65625,
+          "recall": 0.6885245901639344,
+          "f1-score": 0.672,
+          "support": 61.0
+        },
+        "Correct Leg Extension": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Leg Extension - Incomplete ROM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Leg Extension - Leg Lifted": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Correct Walking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Walking - Knee Not Fully Extended": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Walking - Hip Abduction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "accuracy": 0.65748031496063,
+        "macro avg": {
+          "precision": 0.20990370191792562,
+          "recall": 0.21739820992836767,
+          "f1-score": 0.21231658710631646,
+          "support": 254.0
+        },
+        "weighted avg": {
+          "precision": 0.6759595982125908,
+          "recall": 0.65748031496063,
+          "f1-score": 0.6630487040485784,
+          "support": 254.0
+        }
+      }
+    },
+    {
+      "experiment": "Leg_Extension Error Classification",
+      "accuracy": 0.7255813953488373,
+      "macro_f1": 0.719281045751634,
+      "weighted_f1": 0.7213354178880856,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          47,
+          1,
+          22,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13,
+          37,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          1,
+          72,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classification_report": {
+        "Correct Squat": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Squat - Weight Transfer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Squat - Injured Leg Forward": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Correct Leg Extension": {
+          "precision": 0.7121212121212122,
+          "recall": 0.6714285714285714,
+          "f1-score": 0.6911764705882353,
+          "support": 70.0
+        },
+        "Wrong Leg Extension - Incomplete ROM": {
+          "precision": 0.9487179487179487,
+          "recall": 0.5606060606060606,
+          "f1-score": 0.7047619047619048,
+          "support": 66.0
+        },
+        "Wrong Leg Extension - Leg Lifted": {
+          "precision": 0.6545454545454545,
+          "recall": 0.9113924050632911,
+          "f1-score": 0.7619047619047619,
+          "support": 79.0
+        },
+        "Correct Walking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Walking - Knee Not Fully Extended": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Walking - Hip Abduction": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "accuracy": 0.7255813953488373,
+        "macro avg": {
+          "precision": 0.25726495726495724,
+          "recall": 0.23815855967754698,
+          "f1-score": 0.23976034858387804,
+          "support": 215.0
+        },
+        "weighted avg": {
+          "precision": 0.7635951645253971,
+          "recall": 0.7255813953488373,
+          "f1-score": 0.7213354178880854,
+          "support": 215.0
+        }
+      }
+    },
+    {
+      "experiment": "Walking Error Classification",
+      "accuracy": 0.5263157894736842,
+      "macro_f1": 0.4158730158730158,
+      "weighted_f1": 0.4842105263157894,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          2,
+          1
+        ]
+      ],
+      "classification_report": {
+        "Correct Squat": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Squat - Weight Transfer": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Squat - Injured Leg Forward": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Correct Leg Extension": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Leg Extension - Incomplete ROM": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Wrong Leg Extension - Leg Lifted": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 0.0
+        },
+        "Correct Walking": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.7619047619047619,
+          "support": 9.0
+        },
+        "Wrong Walking - Knee Not Fully Extended": {
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "f1-score": 0.2857142857142857,
+          "support": 4.0
+        },
+        "Wrong Walking - Hip Abduction": {
+          "precision": 0.25,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.2,
+          "support": 6.0
+        },
+        "accuracy": 0.5263157894736842,
+        "macro avg": {
+          "precision": 0.1388888888888889,
+          "recall": 0.14506172839506173,
+          "f1-score": 0.1386243386243386,
+          "support": 19.0
+        },
+        "weighted avg": {
+          "precision": 0.46491228070175433,
+          "recall": 0.5263157894736842,
+          "f1-score": 0.4842105263157894,
+          "support": 19.0
+        }
+      }
+    }
+  ]
+}
