@@ -2,8 +2,9 @@ from pathlib import Path
 import numpy as np
 
 
-TRIAL_PATH = Path(
-    "dataset/dataset/Subject_1/0/Trial_1"
+PROJECT_ROOT = Path(__file__).resolve().parent
+TRIAL_PATH = (
+    PROJECT_ROOT / "dataset" / "dataset" / "Subject_1" / "0" / "Trial_1"
 )
 
 

@@ -1,6 +1,10 @@
 import argparse
+from pathlib import Path
 
 from agents import build_graph
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+OUTPUT_DIR = PROJECT_ROOT / "outputs"
 
 
 def main():
@@ -28,17 +32,16 @@ def main():
     print("=" * 70)
     print(mermaid)
 
-    out_path = "outputs/workflow_graph.mmd"
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(mermaid)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = OUTPUT_DIR / "workflow_graph.mmd"
+    out_path.write_text(mermaid, encoding="utf-8")
     print(f"\nMermaid saved to {out_path}")
     print("Paste it at https://mermaid.live to view interactively.")
 
     if args.png:
         png_bytes = graph.get_graph().draw_mermaid_png()
-        png_path = "outputs/workflow_graph.png"
-        with open(png_path, "wb") as f:
-            f.write(png_bytes)
+        png_path = OUTPUT_DIR / "workflow_graph.png"
+        png_path.write_bytes(png_bytes)
         print(f"PNG saved to {png_path}")
 
 

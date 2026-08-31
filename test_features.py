@@ -4,8 +4,9 @@ import numpy as np
 from features_extractor import extract_features
 
 
-TRIAL_PATH = Path(
-    "dataset/dataset/Subject_1/0/Trial_1"
+PROJECT_ROOT = Path(__file__).resolve().parent
+TRIAL_PATH = (
+    PROJECT_ROOT / "dataset" / "dataset" / "Subject_1" / "0" / "Trial_1"
 )
 
 

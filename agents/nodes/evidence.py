@@ -5,6 +5,7 @@ from agents.config import EXERCISE_NAMES
 
 def build_evidence_payload(state: dict) -> dict:
     prediction = state.get("model_prediction") or {}
+    sensor_status = state.get("sensor_status") or {}
     quality = state.get("signal_quality") or {}
     emg = state.get("emg_metrics") or {}
     imu = state.get("imu_metrics") or {}
@@ -16,7 +17,8 @@ def build_evidence_payload(state: dict) -> dict:
         "request": state.get("request"),
 
         "sensor_data_status": {
-            "valid": bool((state.get("sensor_status") or {}).get("valid")),
+            "valid": bool(sensor_status.get("valid")),
+            "validation_issues": sensor_status.get("issues", []),
             "signal_quality": quality.get("overall"),
         },
 
@@ -42,6 +44,10 @@ def build_evidence_payload(state: dict) -> dict:
                 "overall_mean_asymmetry"
             ),
         },
+
+        "patient_history": state.get("patient_history"),
+        "rehabilitation_protocol": state.get("rehab_protocol"),
+        "retrieved_evidence": state.get("retrieved_evidence", []),
     }
 
 

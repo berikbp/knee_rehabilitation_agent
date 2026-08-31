@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Understandable knee rehabilitation sensor assessment" />
+    <title>Knee Rehab Assessment</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">KNEE-PAD · LOCAL WORKSPACE</p>
+          <h1>Knee Rehab Assessment</h1>
+          <p class="lede">Turn a recorded exercise session into a transparent, step-by-step assessment.</p>
+        </div>
+        <div class="header-note"><span class="status-dot" aria-hidden="true"></span> Evidence-first workflow</div>
+      </header>
+
+      <div class="workspace">
+        <aside class="input-column" aria-label="Assessment input">
+          <section class="panel input-panel">
+            <div class="section-kicker">01 · INPUT</div>
+            <h2>Choose a session</h2>
+            <p class="helper">Select the recording you want the workflow to explain.</p>
+
+            <label class="field-label" for="session">Recorded session</label>
+            <select id="session" class="field" autocomplete="off">
+              <option value="">Loading sessions…</option>
+            </select>
+
+            <div class="session-facts" id="session-facts" aria-live="polite">
+              <span class="fact-label">Patient</span><strong id="patient">—</strong>
+              <span class="fact-label">Recording</span><strong id="recording">—</strong>
+            </div>
+
+            <label class="field-label" for="request">What would you like to know?</label>
+            <textarea id="request" class="field textarea" rows="5" placeholder="Example: Explain what happened in this walking session and what the patient should focus on."></textarea>
+            <p class="helper">The assistant will keep model findings, safety decisions, and coaching cues separate.</p>
+
+            <button id="run-assessment" class="primary-action" type="button" disabled>Run assessment</button>
+            <div id="input-error" class="error-message" role="alert" hidden></div>
+          </section>
+
+          <section class="how-panel" aria-labelledby="how-title">
+            <div class="section-kicker">HOW IT WORKS</div>
+            <h2 id="how-title">Five clear checks</h2>
+            <ol class="steps">
+              <li><span>1</span><div><strong>Validate sensors</strong><small>Shape, finite values, and recording quality.</small></div></li>
+              <li><span>2</span><div><strong>Extract features</strong><small>Summarize EMG, IMU, and left/right balance.</small></div></li>
+              <li><span>3</span><div><strong>Classify movement</strong><small>Compare the session with the frozen model.</small></div></li>
+              <li><span>4</span><div><strong>Apply safety gate</strong><small>Low quality or low confidence cannot be hidden.</small></div></li>
+              <li><span>5</span><div><strong>Explain the result</strong><small>Return patient and clinician language with evidence.</small></div></li>
+            </ol>
+          </section>
+        </aside>
+
+        <section class="results-column" aria-label="Assessment output">
+          <div id="empty-state" class="panel empty-state">
+            <div class="empty-icon" aria-hidden="true">→</div>
+            <h2>Your assessment will appear here</h2>
+            <p>Choose a session, add a question if you have one, and run the workflow. Every important decision will be labeled.</p>
+          </div>
+
+          <div id="loading-state" class="panel loading-state" hidden aria-live="polite">
+            <div class="spinner" aria-hidden="true"></div>
+            <div><strong>Running the assessment</strong><p>Validating the recording, checking the model, and preparing an explanation…</p></div>
+          </div>
+
+          <div id="results" hidden>
+            <div class="result-heading">
+              <div><div class="section-kicker">ASSESSMENT OUTPUT</div><h2 id="result-title">Assessment result</h2><p id="result-subtitle" class="helper"></p></div>
+              <div id="safety-pill" class="safety-pill">—</div>
+            </div>
+
+            <div id="result-error" class="error-message result-error" role="alert" hidden></div>
+
+            <section class="panel explanation-panel">
+              <div class="section-kicker">WHAT THIS MEANS</div>
+              <p id="assessment-statement" class="statement">—</p>
+              <p id="safety-note" class="safety-note">—</p>
+              <div id="issues-block" class="issues-block" hidden>
+                <h3>Detected execution issues</h3>
+                <ul id="issues-list" class="issues-list"></ul>
+              </div>
+            </section>
+
+            <div class="metric-grid">
+              <section class="panel metric-panel"><div class="metric-label">Model finding</div><strong id="model-label">—</strong><div class="meter-row"><span id="confidence-value">—</span><div class="meter" aria-hidden="true"><span id="confidence-meter"></span></div></div><small>Confidence in the predicted class</small></section>
+              <section class="panel metric-panel"><div class="metric-label">Signal quality</div><strong id="quality-value">—</strong><div class="meter-row"><span id="quality-value-detail">—</span><div class="meter" aria-hidden="true"><span id="quality-meter"></span></div></div><small>Minimum usable quality: 0.60</small></section>
+              <section class="panel metric-panel"><div class="metric-label">Movement balance</div><strong id="asymmetry-value">—</strong><div class="metric-context">Left/right EMG asymmetry</div><small>Higher values mean more imbalance</small></section>
+            </div>
+
+            <section class="panel trace-panel">
+              <div class="section-kicker">DECISION TRACE</div>
+              <h3>What the system checked</h3>
+              <div id="trace" class="trace-list" aria-live="polite"></div>
+            </section>
+
+            <div class="copy-grid">
+              <section class="panel copy-panel"><div class="section-kicker">FOR THE PATIENT</div><p id="patient-feedback">—</p></section>
+              <section class="panel copy-panel"><div class="section-kicker">FOR THE CLINICIAN</div><p id="clinician-summary">—</p></section>
+            </div>
+
+            <section class="panel details-panel">
+              <div class="section-kicker">DETAILS</div>
+              <div class="details-grid"><div><h3>Recommendation</h3><p id="recommendation">—</p></div><div><h3>Trend</h3><p id="trend">—</p></div></div>
+              <details><summary>Show evidence and raw checks</summary><pre id="evidence-json"></pre></details>
+            </section>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer">Preliminary exercise-quality assessment · Not a diagnosis or treatment plan</footer>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

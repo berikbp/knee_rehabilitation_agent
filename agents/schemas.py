@@ -1,8 +1,10 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
 class SupervisorPlan(BaseModel):
-    route: str = Field(
+    route: Literal["full_assessment", "reject"] = Field(
         description="Either 'full_assessment' to analyze the sensor session, "
         "or 'reject' if the request is not a valid rehabilitation assessment."
     )

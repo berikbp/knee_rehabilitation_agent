@@ -35,26 +35,37 @@ def build_supervisor():
 _supervisor = None
 
 
-def _prevalidate(session_id: str, patient_id: str) -> str | None:
+def _prevalidate(
+    session_id: str, patient_id: str
+) -> tuple[str | None, dict | None]:
     from agents.tools.patient_tools import get_patient_history as lookup
     from agents.tools.sensor_tools import resolve_session
 
     try:
-        resolve_session(session_id)
+        session = resolve_session(session_id)
     except Exception:
-        return f"Unknown session '{session_id}'."
+        return f"Unknown session '{session_id}'.", None
     try:
-        lookup.invoke({"patient_id": patient_id})
+        patient_history = lookup.invoke({"patient_id": patient_id})
     except Exception:
-        return f"Unknown patient '{patient_id}'."
-    return None
+        return f"Unknown patient '{patient_id}'.", None
+
+    expected_patient_id = session.get("patient_id")
+    if expected_patient_id != patient_id:
+        return (
+            f"Session '{session_id}' belongs to patient "
+            f"'{expected_patient_id}', not '{patient_id}'.",
+            None,
+        )
+
+    return None, patient_history
 
 
 def supervisor_node(state: dict) -> dict:
     session_id = state["session_id"]
     patient_id = state["patient_id"]
 
-    rejection = _prevalidate(session_id, patient_id)
+    rejection, patient_history = _prevalidate(session_id, patient_id)
     if rejection is not None:
         return {
             "plan": {
@@ -82,6 +93,7 @@ def supervisor_node(state: dict) -> dict:
 
     updates = {
         "plan": plan,
+        "patient_history": patient_history,
         "tool_calls": extract_tool_calls("supervisor", result["messages"]),
         "errors": [],
     }

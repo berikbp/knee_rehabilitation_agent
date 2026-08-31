@@ -644,17 +644,17 @@ print("=" * 80)
 
 def get_feature_group(feature_name):
 
-    if "_emg_" in feature_name:
-        return "EMG"
-
-    if "_imu_" in feature_name:
-        return "IMU"
-
     if "asymmetry" in feature_name:
         return "Asymmetry"
 
     if "difference" in feature_name:
         return "Difference"
+
+    if "_emg_" in feature_name:
+        return "EMG"
+
+    if "_imu_" in feature_name:
+        return "IMU"
 
     if "window_1_" in feature_name:
         return "Window_1"

@@ -796,13 +796,13 @@ predictions_df = pd.DataFrame(
 
 # Add original row information if available
 
-if "trial" in df.columns:
+original_test_df = df.loc[
+    test_mask
+].reset_index(
+    drop=True
+)
 
-    original_test_df = df.loc[
-        test_mask
-    ].reset_index(
-        drop=True
-    )
+if "trial" in df.columns:
 
     predictions_df.insert(
         1,

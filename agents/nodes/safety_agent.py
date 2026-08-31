@@ -1,12 +1,24 @@
+import math
+
 from agents.config import MIN_MODEL_CONFIDENCE, MIN_SIGNAL_QUALITY
+
+
+def _finite_float(value) -> float:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return 0.0
+    return number if math.isfinite(number) else 0.0
 
 
 def safety_review_node(state: dict) -> dict:
     """Deterministic safety gate. LLM agents cannot override these rules."""
     checks = []
-    quality = (state.get("signal_quality") or {}).get("overall", 0.0)
+    quality = _finite_float(
+        (state.get("signal_quality") or {}).get("overall", 0.0)
+    )
     prediction = state.get("model_prediction") or {}
-    confidence = float(prediction.get("confidence", 0.0))
+    confidence = _finite_float(prediction.get("confidence", 0.0))
     assessment = state.get("rehab_assessment") or {}
 
     checks.append(

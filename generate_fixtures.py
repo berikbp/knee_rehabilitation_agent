@@ -48,6 +48,13 @@ PRESERVED_SESSION_IDS = {
 
 def synthesize_profile(patient_id: str, subject_id: int) -> dict:
     rng = random.Random(f"knee-pad-{subject_id}")
+    age = rng.randint(45, 70)
+    sex = rng.choice(["F", "M"])
+    affected_side = rng.choice(SIDES)
+    weeks_since_surgery = rng.randint(6, 16)
+    # Preserve the legacy RNG sequence so fixing the duplicated side draw does
+    # not change pathology, baseline or notes in regenerated fixtures.
+    rng.choice(SIDES)
     split = (
         "held-out test subject"
         if subject_id in HELD_OUT_SUBJECTS
@@ -57,11 +64,11 @@ def synthesize_profile(patient_id: str, subject_id: int) -> dict:
         "patient_id": patient_id,
         "knee_pad_subject": subject_id,
         "data_split": split,
-        "age": rng.randint(45, 70),
-        "sex": rng.choice(["F", "M"]),
-        "surgery": f"total knee arthroplasty, {rng.choice(SIDES)} knee",
-        "weeks_since_surgery": rng.randint(6, 16),
-        "affected_side": rng.choice(SIDES),
+        "age": age,
+        "sex": sex,
+        "surgery": f"total knee arthroplasty, {affected_side} knee",
+        "weeks_since_surgery": weeks_since_surgery,
+        "affected_side": affected_side,
         "pathology_history": rng.choice(
             [
                 "osteoarthritis",
@@ -94,8 +101,11 @@ def main():
     sessions = json.loads(
         SESSIONS_PATH.read_text(encoding="utf-8-sig")
     ) if SESSIONS_PATH.exists() else {}
+    original_patient_ids = set(patients)
+    original_session_ids = set(sessions)
 
     added_patients = 0
+    repaired_patients = 0
     added_sessions = 0
 
     for subject_id in sorted(valid["subject_id"].unique()):
@@ -107,6 +117,17 @@ def main():
                 patient_id, int(subject_id)
             )
             added_patients += 1
+        elif patient_id not in PRESERVED_PATIENT_IDS:
+            expected = synthesize_profile(patient_id, int(subject_id))
+            expected_side = expected["affected_side"]
+            expected_surgery = expected["surgery"]
+            if (
+                patients[patient_id].get("affected_side") != expected_side
+                or patients[patient_id].get("surgery") != expected_surgery
+            ):
+                patients[patient_id]["affected_side"] = expected_side
+                patients[patient_id]["surgery"] = expected_surgery
+                repaired_patients += 1
 
         for exercise, base_label in EXERCISE_LABELS.items():
             session_id = f"s{subject_id:03d}_{exercise}"
@@ -143,12 +164,13 @@ def main():
     )
 
     print(f"patients total : {len(patients)} (+{added_patients} generated)")
+    print(f"patients repaired: {repaired_patients}")
     print(f"sessions total : {len(sessions)} (+{added_sessions} generated)")
     print(
         "preserved demo entries:",
-        len(PRESERVED_PATIENT_IDS),
+        len(PRESERVED_PATIENT_IDS & original_patient_ids),
         "patients,",
-        len(PRESERVED_SESSION_IDS),
+        len(PRESERVED_SESSION_IDS & original_session_ids),
         "sessions",
     )
 

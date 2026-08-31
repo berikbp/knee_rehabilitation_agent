@@ -5,6 +5,10 @@ from pathlib import Path
 
 from agents import build_graph
 
+PROJECT_ROOT = Path(__file__).resolve().parent
+SESSIONS_PATH = PROJECT_ROOT / "data" / "sessions.json"
+REPORTS_DIR = PROJECT_ROOT / "outputs" / "agent_reports"
+
 
 def print_header(title):
     print()
@@ -23,9 +27,7 @@ def main():
 
     graph = build_graph()
 
-    sessions = json.loads(
-        Path("data/sessions.json").read_text(encoding="utf-8")
-    )
+    sessions = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
     if args.session not in sessions:
         print(f"Unknown session '{args.session}'. Available: {sorted(sessions)}")
         sys.exit(1)
@@ -110,7 +112,7 @@ def main():
         print(f"  tool used: {tool_name}")
 
     print_header("DONE")
-    print("Report saved to outputs/agent_reports/")
+    print(f"Report saved to {REPORTS_DIR}")
 
 
 if __name__ == "__main__":

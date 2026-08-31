@@ -137,7 +137,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 9,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis, cruciate ligament injury history",
     "prescribed_protocol": [
       "squat",
@@ -272,7 +272,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, right knee",
     "weeks_since_surgery": 10,
-    "affected_side": "left",
+    "affected_side": "right",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",
@@ -353,7 +353,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 9,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis, cruciate ligament injury history",
     "prescribed_protocol": [
       "squat",
@@ -380,7 +380,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, right knee",
     "weeks_since_surgery": 9,
-    "affected_side": "left",
+    "affected_side": "right",
     "pathology_history": "osteoarthritis",
     "prescribed_protocol": [
       "squat",
@@ -407,7 +407,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 12,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis",
     "prescribed_protocol": [
       "squat",
@@ -434,7 +434,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 14,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",
@@ -461,7 +461,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 16,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis, cruciate ligament injury history",
     "prescribed_protocol": [
       "squat",
@@ -488,7 +488,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, right knee",
     "weeks_since_surgery": 10,
-    "affected_side": "left",
+    "affected_side": "right",
     "pathology_history": "osteoarthritis, cruciate ligament injury history",
     "prescribed_protocol": [
       "squat",
@@ -515,7 +515,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 15,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",
@@ -623,7 +623,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, right knee",
     "weeks_since_surgery": 12,
-    "affected_side": "left",
+    "affected_side": "right",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",
@@ -677,7 +677,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 7,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",
@@ -704,7 +704,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, right knee",
     "weeks_since_surgery": 6,
-    "affected_side": "left",
+    "affected_side": "right",
     "pathology_history": "osteoarthritis, cruciate ligament injury history",
     "prescribed_protocol": [
       "squat",
@@ -758,7 +758,7 @@
     "sex": "M",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 8,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",
@@ -812,7 +812,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 16,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis",
     "prescribed_protocol": [
       "squat",
@@ -839,7 +839,7 @@
     "sex": "F",
     "surgery": "total knee arthroplasty, left knee",
     "weeks_since_surgery": 16,
-    "affected_side": "right",
+    "affected_side": "left",
     "pathology_history": "osteoarthritis with meniscus repair history",
     "prescribed_protocol": [
       "squat",

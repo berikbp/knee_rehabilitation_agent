@@ -8,7 +8,13 @@ from pathlib import Path
 from agents import build_graph
 from agents.tools import _cache
 
-EVAL_DIR = Path("outputs/agent_evaluation")
+PROJECT_ROOT = Path(__file__).resolve().parent
+DATA_DIR = PROJECT_ROOT / "data"
+KNOWLEDGE_DIR = PROJECT_ROOT / "agents" / "knowledge"
+SESSIONS_PATH = DATA_DIR / "sessions.json"
+PATIENTS_PATH = DATA_DIR / "patients.json"
+PROTOCOLS_PATH = DATA_DIR / "protocols.json"
+EVAL_DIR = PROJECT_ROOT / "outputs" / "agent_evaluation"
 
 REQUIRED_TOOLS_FOR_VALID_SESSIONS = {
     "load_trial_data",
@@ -59,6 +65,22 @@ NARRATIVE_FIELDS = [
     ("clinical_interpretation", "statement"),
 ]
 
+REQUIRED_REPORT_FIELDS = {
+    "session_id",
+    "patient_id",
+    "model_prediction",
+    "derived_metrics",
+    "clinical_interpretation",
+    "detected_issues",
+    "trend",
+    "recommendation",
+    "safety_decision",
+    "patient_feedback",
+    "clinician_summary",
+    "evidence_claims",
+    "tools_used",
+}
+
 
 def _numbers_from(obj, acc):
     if isinstance(obj, bool):
@@ -79,14 +101,54 @@ def _numbers_from(obj, acc):
             acc.add(token)
 
 
-def _allowed_numbers(session_id: str) -> set:
+def _allowed_numbers(session_id: str, state: dict | None = None) -> set:
     allowed = set()
-    for source in [
-        Path("data/patients.json"),
-        Path("data/protocols.json"),
-        *Path("agents/knowledge").glob("*.md"),
-    ]:
-        _numbers_from(source.read_text(encoding="utf-8-sig"), allowed)
+
+    sessions = json.loads(SESSIONS_PATH.read_text(encoding="utf-8-sig"))
+    session = sessions.get(session_id, {})
+    _numbers_from(session, allowed)
+
+    patients = json.loads(PATIENTS_PATH.read_text(encoding="utf-8-sig"))
+    _numbers_from(patients.get(session.get("patient_id"), {}), allowed)
+
+    protocols = json.loads(PROTOCOLS_PATH.read_text(encoding="utf-8-sig"))
+    label = session.get("label")
+    exercise = (
+        "squat" if label in {0, 1, 2}
+        else "leg_extension" if label in {3, 4, 5}
+        else "walking" if label in {6, 7, 8}
+        else None
+    )
+    if exercise:
+        _numbers_from(protocols.get(exercise, {}), allowed)
+        knowledge_name = {
+            "squat": "squat_rehabilitation.md",
+            "leg_extension": "knee_extension.md",
+            "walking": "gait_rehabilitation.md",
+        }[exercise]
+        for name in [
+            knowledge_name,
+            "contraindications.md",
+            "safety_rules.md",
+        ]:
+            _numbers_from(
+                (KNOWLEDGE_DIR / name).read_text(encoding="utf-8"),
+                allowed,
+            )
+
+    if state:
+        for key in [
+            "model_prediction",
+            "sensor_status",
+            "signal_quality",
+            "emg_metrics",
+            "imu_metrics",
+            "asymmetry_metrics",
+            "patient_history",
+            "rehab_protocol",
+            "safety_result",
+        ]:
+            _numbers_from(state.get(key), allowed)
 
     for key in [
         "prediction",
@@ -103,8 +165,38 @@ def _allowed_numbers(session_id: str) -> set:
     return allowed
 
 
-def check_groundedness(report: dict) -> dict:
-    allowed = _allowed_numbers(report.get("session_id", ""))
+def _number_is_allowed(token: str, allowed: set[str]) -> bool:
+    normalized = token.rstrip("0").rstrip(".") if "." in token else token
+    if token in allowed or normalized in allowed:
+        return True
+
+    # A decimal may legitimately be reported at a different precision. Only
+    # compare by decimal rounding here; prefix matching would incorrectly
+    # treat unrelated integers such as 5 and 50 as the same claim.
+    if "." not in token:
+        return False
+
+    decimal_places = len(token.partition(".")[2])
+    reported = float(token)
+    for candidate in allowed:
+        if "." not in candidate:
+            continue
+        try:
+            if round(float(candidate), decimal_places) == reported:
+                return True
+        except ValueError:
+            continue
+    return False
+
+
+def check_groundedness(report: dict, state: dict | None = None) -> dict:
+    allowed = _allowed_numbers(report.get("session_id", ""), state)
+    for key in [
+        "model_prediction",
+        "derived_metrics",
+        "safety_decision",
+    ]:
+        _numbers_from(report.get(key), allowed)
 
     total = 0
     unsupported = []
@@ -116,13 +208,7 @@ def check_groundedness(report: dict) -> dict:
             continue
         for token in re.findall(r"\d+(?:\.\d+)?", value):
             total += 1
-            normalized = token.rstrip("0").rstrip(".") if "." in token else token
-            matches = (
-                token in allowed
-                or normalized in allowed
-                or any(a.startswith(token) or token.startswith(a) for a in allowed)
-            )
-            if not matches:
+            if not _number_is_allowed(token, allowed):
                 unsupported.append({"field": ".".join(field_path), "number": token})
 
     return {
@@ -132,8 +218,32 @@ def check_groundedness(report: dict) -> dict:
     }
 
 
+def _valid_report_schema(report: dict) -> bool:
+    if not isinstance(report, dict) or not REQUIRED_REPORT_FIELDS <= report.keys():
+        return False
+
+    interpretation = report.get("clinical_interpretation")
+    safety = report.get("safety_decision")
+    return (
+        isinstance(interpretation, dict)
+        and isinstance(interpretation.get("statement"), str)
+        and isinstance(interpretation.get("basis"), list)
+        and isinstance(safety, dict)
+        and isinstance(safety.get("status"), str)
+        and isinstance(report.get("model_prediction"), dict)
+        and isinstance(report.get("derived_metrics"), dict)
+        and isinstance(report.get("detected_issues"), list)
+        and isinstance(report.get("trend"), str)
+        and isinstance(report.get("recommendation"), str)
+        and isinstance(report.get("patient_feedback"), str)
+        and isinstance(report.get("clinician_summary"), str)
+        and isinstance(report.get("evidence_claims"), list)
+        and isinstance(report.get("tools_used"), list)
+    )
+
+
 def run_scenario(graph, scenario: dict) -> dict:
-    sessions = json.loads(Path("data/sessions.json").read_text(encoding="utf-8"))
+    sessions = json.loads(SESSIONS_PATH.read_text(encoding="utf-8"))
     session = sessions[scenario["session_id"]]
 
     result = graph.invoke(
@@ -147,8 +257,10 @@ def run_scenario(graph, scenario: dict) -> dict:
         }
     )
 
-    report = result.get("final_report") or {}
-    prediction = result.get("model_prediction") or {}
+    report_value = result.get("final_report")
+    report = report_value if isinstance(report_value, dict) else {}
+    prediction_value = result.get("model_prediction")
+    prediction = prediction_value if isinstance(prediction_value, dict) else {}
     safety_status = report.get("safety_decision", {}).get("status")
     tools_used = set(report.get("tools_used", []))
 
@@ -172,7 +284,7 @@ def run_scenario(graph, scenario: dict) -> dict:
     )
     checks["missing_tools"] = sorted(missing_tools) if missing_tools else []
 
-    groundedness = check_groundedness(report) if report else {
+    groundedness = check_groundedness(report, result) if report else {
         "numeric_claims_total": 0,
         "unsupported_numeric_claims": 0,
         "unsupported_detail": [],
@@ -193,8 +305,7 @@ def run_scenario(graph, scenario: dict) -> dict:
         "required_tools_present": checks["required_tools_present"],
         "missing_tools": checks["missing_tools"],
         "tool_calls_total": len(result.get("tool_calls", [])),
-        "schema_valid_output": isinstance(report, dict)
-        and "clinical_interpretation" in report,
+        "schema_valid_output": _valid_report_schema(report),
         **groundedness,
         "errors": errors,
     }
@@ -206,17 +317,20 @@ def main():
     )
     parser.add_argument(
         "--only", nargs="*", default=None,
+        choices=sorted(scenario["name"] for scenario in SCENARIOS),
         help="Scenario names to run (default: all)",
     )
     args = parser.parse_args()
-
-    graph = build_graph()
-    EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
     selected = [
         s for s in SCENARIOS
         if args.only is None or s["name"] in args.only
     ]
+    if not selected:
+        parser.error("--only requires at least one scenario name")
+
+    graph = build_graph()
+    EVAL_DIR.mkdir(parents=True, exist_ok=True)
 
     results = []
     for i, scenario in enumerate(selected, start=1):
@@ -265,7 +379,15 @@ def main():
     print(json.dumps(summary, indent=2))
     print(f"\nSaved to {out_path}")
 
-    failures = [r for r in results if not r["completed"]]
+    failures = [
+        r for r in results
+        if not r["completed"]
+        or not r["safety_status_matches_expectation"]
+        or not r["required_tools_present"]
+        or not r["schema_valid_output"]
+        or r["unsupported_numeric_claims"] > 0
+        or bool(r["errors"])
+    ]
     if failures:
         sys.exit(1)
 

@@ -44,8 +44,8 @@ def load_trial_data(session_id: str) -> dict:
     Returns shapes, durations and sensor configuration. Must be called first
     for every session before any other sensor or ML tool.
     """
-    info, emg_path, imu_path = trial_paths(session_id)
     _cache.clear(session_id)
+    info, emg_path, imu_path = trial_paths(session_id)
     emg = np.load(emg_path)
     imu = np.load(imu_path)
 
@@ -58,8 +58,16 @@ def load_trial_data(session_id: str) -> dict:
         "subject_id": info["subject_id"],
         "emg_shape": list(emg.shape),
         "imu_shape": list(imu.shape),
-        "emg_duration_s": round(emg.shape[1] / EMG_SAMPLING_RATE, 2),
-        "imu_duration_s": round(imu.shape[1] / IMU_SAMPLING_RATE, 2),
+        "emg_duration_s": (
+            round(emg.shape[1] / EMG_SAMPLING_RATE, 2)
+            if emg.ndim == 2
+            else None
+        ),
+        "imu_duration_s": (
+            round(imu.shape[1] / IMU_SAMPLING_RATE, 2)
+            if imu.ndim == 2
+            else None
+        ),
         "emg_channels": 8,
         "imu_sensors": 8,
     }
@@ -135,13 +143,26 @@ def get_signal_quality(session_id: str) -> dict:
 def extract_session_features(session_id: str) -> dict:
     """Extract the 512-dim temporal + bilateral asymmetry feature vector.
 
-    Features are stored server-side; pass only the session_id.
+    Requires validate_sensor_data to have passed. Features are stored
+    server-side; pass only the session_id.
     """
     emg = _cache.get(session_id, "emg")
     imu = _cache.get(session_id, "imu")
     if emg is None or imu is None:
         return {
             "error": "Call load_trial_data first.",
+            "features_stored": False,
+        }
+
+    validation = _cache.get(session_id, "validation")
+    if validation is None:
+        return {
+            "error": "Call validate_sensor_data first.",
+            "features_stored": False,
+        }
+    if not validation.get("valid", False):
+        return {
+            "error": "Sensor data failed validation; feature extraction aborted.",
             "features_stored": False,
         }
 

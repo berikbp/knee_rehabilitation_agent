@@ -2,7 +2,7 @@ import operator
 from typing import Annotated, Any, TypedDict
 
 
-class GraphInput(TypedDict, total=False):
+class GraphInput(TypedDict):
     session_id: str
     patient_id: str
     request: str

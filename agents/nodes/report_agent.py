@@ -1,4 +1,7 @@
+import hashlib
 import json
+import re
+from pathlib import Path
 
 from agents.config import EXERCISE_NAMES, REPORTS_DIR
 from agents.nodes.evidence import build_evidence_payload, interpretation_basis
@@ -39,6 +42,15 @@ def _get_structured_llm():
 
         _structured_llm = get_llm().with_structured_output(FinalReport)
     return _structured_llm
+
+
+def _report_path(session_id: object) -> Path:
+    raw_session_id = str(session_id or "session")
+    safe_session_id = re.sub(r"[^A-Za-z0-9_.-]", "_", raw_session_id)
+    if safe_session_id != raw_session_id or len(safe_session_id) > 100:
+        digest = hashlib.sha256(raw_session_id.encode("utf-8")).hexdigest()[:12]
+        safe_session_id = f"{safe_session_id[:80]}_{digest}"
+    return REPORTS_DIR / f"{safe_session_id or 'session'}_report.json"
 
 
 def report_node(state: dict) -> dict:
@@ -112,9 +124,7 @@ def report_node(state: dict) -> dict:
         "tools_used": sorted({tc["tool"] for tc in state.get("tool_calls", [])}),
     }
 
-    out_path = REPORTS_DIR / (
-        f"{state.get('session_id', 'session')}_report.json"
-    )
+    out_path = _report_path(state.get("session_id"))
     out_path.write_text(
         json.dumps(final_report, indent=2, ensure_ascii=False),
         encoding="utf-8",

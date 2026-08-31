@@ -44,7 +44,8 @@ Formally: subject-independent 9-class classification —
 - **IMU**: 8 sensors × 6 axes (accel + gyro) @ 148.15 Hz
 - 2,086 recorded trials; 2 invalid (empty recordings) → 2,084 used
 - Raw data lives in `dataset/dataset/Subject_*/<label>/Trial_*/{emg.npy,imu.npy}`
-  (**not included in this repository** — see `dataset_summary.csv` for the audit)
+  (**not included in this repository**). Run `python data_inspection.py` after
+  placing the dataset to generate the local `dataset_summary.csv` audit.
 
 ## 3. ML architecture (frozen backbone)
 
@@ -149,29 +150,80 @@ generalization.
 
 ## 8. Running it
 
+### Prerequisites
+
+- Python 3.11 or newer
+- An OpenAI API key for live assessments
+- KNEE-PAD recordings under `dataset/dataset/` (not included in this repository)
+
+The checked-in model artifact and demo fixture files are already present, so
+you do not need to retrain the model to use the platform.
+
 ```powershell
-# 1. environment
+# 1. From the repository root, create and activate an environment
 python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt   # or install: langgraph, langchain-openai, scikit-learn, pandas, numpy, joblib
+.venv\Scripts\Activate.ps1
+.venv\Scripts\pip install -r requirements.txt
 
-# 2. API key
-Copy-Item .env.example .env    # then insert your OpenAI key
+# 2. Create the environment file, then replace the placeholder with your key
+Copy-Item .env.example .env
+notepad .env
 
-# 3. place the KNEE-PAD dataset under dataset/dataset/  (not included here)
+# 3. Place the KNEE-PAD dataset under dataset/dataset/
 
-# 4. build fixtures (optional - data/ already contains 31 patients, 93 sessions)
+# 4. Audit the recordings (this creates dataset_summary.csv)
+python data_inspection.py
+
+# 5. Rebuild synthetic patient/session fixtures only if the dataset changed
 python generate_fixtures.py
 
-# 5a. run one assessment
+# 6. Start the local platform
+python platform_server.py
+# Keep this terminal running. Open http://127.0.0.1:8000 in your browser.
+```
+
+On macOS/Linux, activate the environment with `source .venv/bin/activate` and
+run the same Python commands. You can skip steps 3–5 when using the fixture
+and dataset files already present locally.
+
+### Using the local platform
+
+1. Open `http://127.0.0.1:8000`.
+2. Choose a recorded session. The patient and recording description are filled
+   in automatically.
+3. Enter a question, or use the suggested question.
+4. Select **Run assessment** and wait for the workflow to finish.
+5. Read the result from top to bottom:
+   - **What this means** is the plain-language interpretation.
+   - **Model finding** is the machine-learning prediction and confidence.
+   - **Signal quality** tells you whether the recording was usable.
+   - **Safety decision** is a deterministic gate and cannot be overridden by
+     the language model.
+   - **Decision trace** lists the tools and checks used.
+   - **For the patient** and **For the clinician** provide separate wording
+     for each audience.
+   - **Details** contains the structured evidence for inspection.
+6. Stop the server with `Ctrl+C` when finished. Reports are saved in
+   `outputs/agent_reports/`.
+
+The platform never returns raw EMG/IMU arrays to the browser. It returns the
+structured metrics, prediction, safety result, evidence, and explanations.
+An `OPENAI_API_KEY` is required because the supervisor, knowledge, reasoning,
+and report stages use the configured language model.
+
+### Command-line and developer alternatives
+
+```powershell
+# Run one assessment without the web interface
 python demo.py --session s024_walking
 
-# 5b. interactive UI with full node/tool tracing
+# Open LangGraph Studio with full node/tool tracing
 langgraph dev        # opens LangGraph Studio
 
-# 5c. static workflow diagram
+# Save a static workflow diagram
 python visualize.py --png
 
-# 6. evaluate the agent layer across fixed scenarios
+# Evaluate the agent layer across fixed scenarios
 python evaluate_agents.py
 ```
 
@@ -234,7 +286,10 @@ model-vs-truth disagreement. Latest results: `outputs/agent_evaluation/`.
 │   ├── tools/               # sensor, ml, patient, knowledge tools + session cache
 │   └── knowledge/           # curated clinical KB (markdown)
 ├── data/                    # patients, sessions, protocols (JSON fixtures)
-├── stage*.py                # original ML pipeline (stages 1–6)
+├── data_inspection.py       # raw-dataset audit and summary generator
+├── features_extractor.py    # baseline EMG/IMU feature extraction
+├── train_classifier.py      # baseline model training and evaluation
+├── stage*.py                # later ML experiments (stages 3–6)
 ├── demo.py                  # CLI entrypoint
 ├── evaluate_agents.py       # agent-layer evaluation harness
 ├── generate_fixtures.py     # rebuilds patient/session registry

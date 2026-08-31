@@ -12,6 +12,8 @@ DATASET_ROOT = PROJECT_ROOT / "dataset" / "dataset"
 
 EMG_SAMPLING_RATE = 1259.2592592592594
 IMU_SAMPLING_RATE = 148.14814814814815
+EXPECTED_EMG_CHANNELS = 8
+EXPECTED_IMU_CHANNELS = 48
 
 LABELS = {
     0: {
@@ -89,6 +91,22 @@ def calculate_duration(emg_samples: int, imu_samples: int) -> tuple[float, float
     imu_duration = imu_samples / IMU_SAMPLING_RATE
 
     return emg_duration, imu_duration
+
+
+def recording_status(emg: np.ndarray, imu: np.ndarray) -> str:
+    """Return the first deterministic validation failure for a trial."""
+    if emg.ndim != 2 or imu.ndim != 2:
+        return "invalid_dimensions"
+    if (
+        emg.shape[0] != EXPECTED_EMG_CHANNELS
+        or imu.shape[0] != EXPECTED_IMU_CHANNELS
+    ):
+        return "invalid_channel_count"
+    if emg.size == 0 or imu.size == 0:
+        return "empty_recording"
+    if not np.all(np.isfinite(emg)) or not np.all(np.isfinite(imu)):
+        return "contains_nonfinite"
+    return "valid"
 
 
 # ============================================================
@@ -192,6 +210,8 @@ def main():
                     "duration_difference_sec": "",
                     "emg_nan": "",
                     "imu_nan": "",
+                    "emg_nonfinite": "",
+                    "imu_nonfinite": "",
                     "status": "valid",
                 }
 
@@ -218,15 +238,16 @@ def main():
                     # Validate dimensions
                     # ----------------------------------------
 
-                    if emg.ndim != 2:
-                        raise ValueError(
-                            f"Unexpected EMG dimensions: {emg.shape}"
-                        )
-
-                    if imu.ndim != 2:
-                        raise ValueError(
-                            f"Unexpected IMU dimensions: {imu.shape}"
-                        )
+                    status = recording_status(emg, imu)
+                    if status == "invalid_dimensions":
+                        row.update({
+                            "emg_shape": str(emg.shape),
+                            "imu_shape": str(imu.shape),
+                            "status": status,
+                        })
+                        invalid_trials += 1
+                        rows.append(row)
+                        continue
 
                     # ----------------------------------------
                     # Extract shapes
@@ -254,6 +275,8 @@ def main():
 
                     emg_nan = int(np.isnan(emg).sum())
                     imu_nan = int(np.isnan(imu).sum())
+                    emg_nonfinite = int((~np.isfinite(emg)).sum())
+                    imu_nonfinite = int((~np.isfinite(imu)).sum())
 
                     # ----------------------------------------
                     # Save results
@@ -283,12 +306,15 @@ def main():
 
                         "emg_nan": emg_nan,
                         "imu_nan": imu_nan,
+                        "emg_nonfinite": emg_nonfinite,
+                        "imu_nonfinite": imu_nonfinite,
                     })
 
-                    if emg_nan > 0 or imu_nan > 0:
-                        row["status"] = "contains_nan"
-
-                    valid_trials += 1
+                    row["status"] = status
+                    if status == "valid":
+                        valid_trials += 1
+                    else:
+                        invalid_trials += 1
 
                 except Exception as e:
 
@@ -301,6 +327,9 @@ def main():
     # ========================================================
     # Save CSV
     # ========================================================
+
+    if not rows:
+        raise RuntimeError(f"No trial directories found under {DATASET_ROOT}")
 
     output_path = PROJECT_ROOT / "dataset_summary.csv"
 
@@ -428,7 +457,7 @@ def main():
 
     valid_rows = [
         row for row in rows
-        if row["status"] in ("valid", "contains_nan")
+        if row["status"] == "valid"
     ]
 
     if valid_rows:

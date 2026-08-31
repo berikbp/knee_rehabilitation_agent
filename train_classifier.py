@@ -55,9 +55,6 @@ from sklearn.metrics import (
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.utils.class_weight import compute_class_weight
 
-from xgboost import XGBClassifier
-
-
 # ============================================================
 # CONFIGURATION
 # ============================================================

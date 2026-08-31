@@ -907,7 +907,18 @@ def evaluate_model(
     X_test,
     y_test,
     experiment_name,
+    labels=None,
+    target_names=None,
 ):
+
+    if labels is None:
+        labels = list(LABEL_NAMES.keys())
+
+    if target_names is None:
+        target_names = [
+            LABEL_NAMES[label]
+            for label in labels
+        ]
 
     predictions = model.predict(
         X_test
@@ -921,6 +932,7 @@ def evaluate_model(
     macro_f1 = f1_score(
         y_test,
         predictions,
+        labels=labels,
         average="macro",
         zero_division=0,
     )
@@ -928,6 +940,7 @@ def evaluate_model(
     weighted_f1 = f1_score(
         y_test,
         predictions,
+        labels=labels,
         average="weighted",
         zero_division=0,
     )
@@ -954,11 +967,8 @@ def evaluate_model(
         classification_report(
             y_test,
             predictions,
-            labels=list(LABEL_NAMES.keys()),
-            target_names=[
-                LABEL_NAMES[i]
-                for i in LABEL_NAMES
-            ],
+            labels=labels,
+            target_names=target_names,
             zero_division=0,
         )
     )
@@ -966,7 +976,7 @@ def evaluate_model(
     cm = confusion_matrix(
         y_test,
         predictions,
-        labels=list(LABEL_NAMES.keys()),
+        labels=labels,
     )
 
     return {
@@ -979,11 +989,8 @@ def evaluate_model(
             classification_report(
                 y_test,
                 predictions,
-                labels=list(LABEL_NAMES.keys()),
-                target_names=[
-                    LABEL_NAMES[i]
-                    for i in LABEL_NAMES
-                ],
+                labels=labels,
+                target_names=target_names,
                 output_dict=True,
                 zero_division=0,
             ),
@@ -1147,6 +1154,11 @@ def evaluate_hierarchical(
             X_test,
             y_test,
             f"{exercise.title()} Error Classification",
+            labels=labels,
+            target_names=[
+                LABEL_NAMES[label]
+                for label in labels
+            ],
         )
 
         results.append(

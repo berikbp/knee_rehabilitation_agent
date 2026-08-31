@@ -567,6 +567,7 @@ def build_output_dataframe(
     df: pd.DataFrame,
     predictions,
     probabilities,
+    class_labels=None,
 ):
     """
     Build a clean inference output dataframe.
@@ -601,10 +602,17 @@ def build_output_dataframe(
 
         number_of_classes = probabilities.shape[1]
 
-        for class_index in range(number_of_classes):
+        if class_labels is None:
+            class_labels = range(number_of_classes)
+        elif len(class_labels) != number_of_classes:
+            raise ValueError(
+                "Probability columns do not match the model classes."
+            )
+
+        for class_index, class_label in enumerate(class_labels):
 
             output[
-                f"probability_class_{class_index}"
+                f"probability_class_{class_label}"
             ] = probabilities[:, class_index]
 
         output["prediction_confidence"] = (
@@ -918,6 +926,12 @@ def main():
         df=df,
         predictions=predictions,
         probabilities=probabilities,
+        class_labels=(
+            model.classes_
+            if probabilities is not None
+            and hasattr(model, "classes_")
+            else None
+        ),
     )
 
     # =========================================================================
